@@ -32,7 +32,6 @@ public class AssignmentTest {
     @Autowired
     private AssignmentRepository assignmentRepository;
 
-    @Transactional
     @Test
     @DisplayName("100명이 동시에 정원 10명인 과제에 참여하면, 정원이 초과되는 버그가 발생한다")
     void concurrencyTest() throws InterruptedException {
@@ -45,7 +44,7 @@ public class AssignmentTest {
         ExecutorService executorService = Executors.newFixedThreadPool(32);
         CountDownLatch latch = new CountDownLatch(threadCount);
 
-        // 2. 실행
+
         for (int i = 0; i < threadCount; i++) {
             executorService.submit(() -> {
                 try {
@@ -60,9 +59,12 @@ public class AssignmentTest {
 
         latch.await();
 
-        Assignment finalAssignment = assignmentRepository.findById(assignment.getId()).orElseThrow();
+
+        Assignment finalAssignment = assignmentRepository.findByIdWithMemberAssignments(assignment.getId())
+                .orElseThrow(() -> new RuntimeException("과제를 찾을 수 없습니다."));
 
         System.out.println("최종 참여 인원: " + finalAssignment.getMemberAssignments().size());
-        assertThat(finalAssignment.getMemberAssignments().size()).isGreaterThan(Math.toIntExact(maxAttendees));
+
+        assertThat(finalAssignment.getMemberAssignments().size()).isEqualTo(maxAttendees.intValue());
     }
 }

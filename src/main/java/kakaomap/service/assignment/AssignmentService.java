@@ -10,7 +10,7 @@ public interface AssignmentService {
 
     void editAssignment(Long id, String assignmentName, LocalDateTime assignmentTime, String message);
 
-    Assignment findById(Long id);
+    Assignment findByIdWithPessimisticLock(Long id);
 
     void deleteAssignment(Long id);
 

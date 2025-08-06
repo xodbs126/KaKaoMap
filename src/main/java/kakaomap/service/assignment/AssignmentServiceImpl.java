@@ -26,19 +26,19 @@ public class AssignmentServiceImpl implements AssignmentService {
     @Transactional
     @Override
     public void editAssignment(Long id, String assignmentName, LocalDateTime assignmentTime, String message) {
-        Assignment assignment = findById(id);
+        Assignment assignment = findByIdWithPessimisticLock(id);
         assignment.update(assignmentName, assignmentTime, message);
 
     }
 
     @Override
-    public Assignment findById(Long id) {
-        return assignmentRepository.findById(id).orElseThrow(NotFound::new);
+    public Assignment findByIdWithPessimisticLock(Long id) {
+        return assignmentRepository.findByIdWithPessimisticLock(id).orElseThrow(() -> new RuntimeException("과제를 찾을 수 없습니다."));
     }
 
     @Override
     public void deleteAssignment(Long id) {
-        findById(id);
+        findByIdWithPessimisticLock(id);
         assignmentRepository.deleteById(id);
     }
 

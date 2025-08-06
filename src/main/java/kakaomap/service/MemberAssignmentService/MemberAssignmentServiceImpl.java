@@ -28,17 +28,20 @@ public class MemberAssignmentServiceImpl implements MemberAssignmentService {
     @Transactional
     @Override
     public MemberAssignment linkMemberAndAssignment(Long memberId, Long assignmentId) {
-        Member member= memberService.findById(memberId);
-        Assignment assignment = assignmentService.findById(assignmentId);
+        Member member = memberService.findById(memberId);
 
-        return memberAssignmentRepository.save(MemberAssignment.save(member, assignment));
+        Assignment assignment = assignmentService.findByIdWithPessimisticLock(assignmentId);
+
+        assignment.addMemberAssignment(new MemberAssignment(member, assignment));
+
+        return memberAssignmentRepository.save(new MemberAssignment(member, assignment));
     }
 
     @Transactional
     @Override
     public void deleteMemberAssignment(Long memberId, Long assignmentId) {
         Member member = memberService.findById(memberId);
-        Assignment assignment = assignmentService.findById(assignmentId);
+        Assignment assignment = assignmentService.findByIdWithPessimisticLock(assignmentId);
         MemberAssignment memberAssignment = findMemberAssignment(member, assignment);
         memberAssignment.disconnect();
         memberAssignmentRepository.delete(memberAssignment);

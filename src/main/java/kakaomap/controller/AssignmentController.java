@@ -42,7 +42,7 @@ public class AssignmentController {
 
     @GetMapping("/edit/{id}")
     public String showEditForm(@PathVariable Long id, Model model) {
-        Assignment assignment = assignmentService.findById(id);
+        Assignment assignment = assignmentService.findByIdWithPessimisticLock(id);
         model.addAttribute("assignment", assignment);
         return "edit-assignment";
     }
