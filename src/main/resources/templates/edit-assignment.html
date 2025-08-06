@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>과제 수정</title>
+    <link rel="stylesheet" th:href="@{/css/form-style.css}">
+</head>
+<body>
+<div class="form-container">
+    <h2>과제 수정</h2>
+    <form th:action="@{/api/assignment/{id}/edit(id=${assignment.id})}" th:object="${assignment}" method="post">
+        <input type="hidden" name="_method" value="patch"/>
+
+        <div class="form-group">
+            <label for="assignmentName">과제명:</label>
+            <input type="text" id="assignmentName" name="assignmentName" th:value="${assignment.assignmentName}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="placeId">장소:</label>
+            <select id="placeId" name="placeId" required>
+                <option value="">-- 장소를 선택하세요 --</option>
+                <option th:each="place : ${places}"
+                        th:value="${place.id}"
+                        th:text="${place.placeName}"
+                        th:selected="${assignment.place != null && place.id == assignment.place.id}">
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="assignmentTime">과제 시간:</label>
+            <input type="datetime-local" id="assignmentTime" name="assignmentTime" th:value="${#temporals.format(assignment.assignmentTime, 'yyyy-MM-dd''T''HH:mm')}" required>
+        </div>
+        <div class="form-group">
+            <label for="message">메시지:</label>
+            <textarea id="message" name="message" th:text="${assignment.message}" rows="4"></textarea>
+        </div>
+        <div class="form-group">
+            <button type="submit">수정하기</button>
+        </div>
+    </form>
+    <a th:href="@{/api/assignment}">목록으로</a>
+</div>
+</body>
+</html>

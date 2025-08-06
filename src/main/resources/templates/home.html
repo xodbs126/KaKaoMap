@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>메인 페이지</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding-top: 50px; }
+        .container { max-width: 600px; margin: 0 auto; }
+        .nav-button { display: inline-block; margin: 10px; padding: 15px 30px; font-size: 18px; text-decoration: none; color: white; background-color: #007bff; border-radius: 5px; }
+        .nav-button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>과제 관리 시스템</h1>
+    <a th:href="@{/api/member}" class="nav-button">회원 목록 보기</a>
+    <a th:href="@{/api/assignment}" class="nav-button">과제 목록 보기</a>
+    <a th:href="@{/places}" class="nav-button">장소 목록 보기</a>
+</div>
+</body>
+</html>

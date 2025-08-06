@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>새 장소 생성</title>
+    <link rel="stylesheet" th:href="@{/css/form-style.css}">
+</head>
+<body>
+<div class="form-container">
+    <h2>새 장소 생성</h2>
+    <form id="createPlaceForm">
+        <div class="form-group">
+            <label for="placeName">장소명:</label>
+            <input type="text" id="placeName" name="placeName" required>
+        </div>
+        <div class="form-group">
+            <label for="city">도시:</label>
+            <input type="text" id="city" name="city" required>
+        </div>
+        <div class="form-group">
+            <label for="street">거리:</label>
+            <input type="text" id="street" name="street" required>
+        </div>
+        <div class="form-group">
+            <label for="zipcode">우편번호:</label>
+            <input type="text" id="zipcode" name="zipcode" required>
+        </div>
+        <div class="form-group">
+            <button type="submit">생성하기</button>
+        </div>
+    </form>
+    <a th:href="@{/places}">목록으로</a>
+</div>
+
+<script>
+    const createPlaceForm = document.getElementById('createPlaceForm');
+    createPlaceForm.addEventListener('submit', async function(event) {
+        event.preventDefault();
+
+        const placeName = document.getElementById('placeName').value;
+        const city = document.getElementById('city').value;
+        const street = document.getElementById('street').value;
+        const zipcode = document.getElementById('zipcode').value;
+
+        const data = {
+            placeName: placeName,
+            address: { city: city, street: street, zipcode: zipcode }
+        };
+
+        try {
+            // [수정] fetch 요청 URL을 API 경로로 변경
+            const response = await fetch('/api/places', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            if (response.ok) {
+                alert('장소 생성에 성공했습니다! 목록 페이지로 이동합니다.');
+                // [수정] 성공 시 목록 페이지 경로 수정
+                window.location.href = '/places';
+            } else {
+                alert('장소 생성에 실패했습니다.');
+            }
+        } catch (error) {
+            console.error('Creation error:', error);
+            alert('장소 생성 중 오류가 발생했습니다.');
+        }
+    });
+</script>
+</body>
+</html>

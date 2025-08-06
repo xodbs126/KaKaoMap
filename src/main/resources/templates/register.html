@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>회원 가입</title>
+    <link rel="stylesheet" th:href="@{/css/form-style.css}">
+</head>
+<body>
+<div class="form-container">
+    <h2>회원 가입</h2>
+    <form id="registerForm">
+        <div class="form-group">
+            <label for="name">이름:</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+            <label for="email">이메일:</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+            <label for="password">비밀번호:</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <div class="form-group">
+            <label for="role">역할:</label>
+            <select id="role" name="role">
+                <option th:each="roleValue : ${roles}"
+                        th:value="${roleValue}"
+                        th:text="${roleValue.title}">
+                </option>
+            </select>
+        </div>
+        <div class="form-group">
+            <button type="submit">가입하기</button>
+        </div>
+    </form>
+    <a th:href="@{/api/member/home}">홈으로</a>
+</div>
+
+<script>
+    const registerForm = document.getElementById('registerForm');
+
+    registerForm.addEventListener('submit', async function(event) {
+        // 기본 폼 제출 동작을 막음
+        event.preventDefault();
+
+        // 폼 데이터를 가져옴
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const role = document.getElementById('role').value;
+
+        // JSON 객체 생성
+        const data = {
+            name: name,
+            password: password,
+            email: email,
+            role: role // 역할 데이터 추가
+        };
+
+        try {
+            // fetch API로 JSON 데이터 전송
+            const response = await fetch('/api/member/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            });
+
+            if (response.ok) {
+                alert('회원가입에 성공했습니다! 로그인 페이지로 이동합니다.');
+                // 성공 시 로그인 페이지로 리다이렉트
+                window.location.href = '/api/member/login';
+            } else {
+                alert('회원가입에 실패했습니다.');
+            }
+        } catch (error) {
+            console.error('Registration error:', error);
+            alert('회원가입 중 오류가 발생했습니다.');
+        }
+    });
+</script>
+</body>
+</html>

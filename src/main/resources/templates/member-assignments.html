@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>참여 과제 목록</title>
+    <link rel="stylesheet" th:href="@{/css/table-style.css}">
+</head>
+<body>
+<div class="container">
+    <h2><span th:text="${memberId}"></span>번 회원님의 참여 과제 목록</h2>
+    <table class="table-container">
+        <thead>
+        <tr>
+            <th>과제 ID</th>
+            <th>과제명</th>
+            <th>과제 시간</th>
+            <th>관리</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="assignment : ${assignments}">
+            <td th:text="${assignment.assignment.id}">1</td>
+            <td th:text="${assignment.assignment.assignmentName}">스프링 부트 과제</td>
+            <td th:text="${#temporals.format(assignment.assignment.assignmentTime, 'yyyy-MM-dd HH:mm')}">2025-08-03 18:00</td>
+            <td>
+                <form th:action="@{/api/assignment/{assignmentId}/join(assignmentId=${assignment.assignment.id})}" method="post">
+                    <input type="hidden" name="_method" value="delete"/>
+                    <input type="hidden" name="memberId" th:value="${memberId}"/>
+                    <button type="submit" class="delete-btn">참여 취소</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(assignments)}">
+            <td colspan="4">참여중인 과제가 없습니다.</td>
+        </tr>
+        </tbody>
+    </table>
+    <div class="action-links">
+        <a th:href="@{/api/assignment}" class="btn">전체 과제 목록</a>
+        <a th:href="@{/api/member}" class="btn">전체 회원 목록</a>
+    </div>
+</div>
+</body>
+</html>
