@@ -2,6 +2,7 @@ package kakaomap.entity;
 
 
 import jakarta.persistence.*;
+import kakaomap.exception.assignment.maxAttendeesException;
 import lombok.Getter;
 
 import java.time.LocalDateTime;
@@ -42,6 +43,9 @@ public class Assignment extends BaseEntity{
     }
 
     public void addMemberAssignment(MemberAssignment memberAssignment) {
+        if (this.memberAssignments.size() > maxAttendees) {
+            throw new maxAttendeesException();
+        }
         this.memberAssignments.add(memberAssignment);
         if (memberAssignment.getAssignment() != this) {
             memberAssignment.saveAssignment(this);
